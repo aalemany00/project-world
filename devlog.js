@@ -11,6 +11,51 @@
 
 window.DEVLOG = [
   {
+    date: "2026-11-29",
+    artifact: "TomeAndTile",
+    title: "Artifact 5: a silent merge bug, new end-of-quarter issues, and a seed I left half-built on purpose",
+    items: [
+      "A pull request that had been sitting green went un-mergeable once the main branch moved past it. Had Claude merge main back in to fix it, which surfaced a real bug CI's type-check caught but the merge itself never flagged: a chunk of the video-panel code had silently reverted to an older version somewhere earlier in that branch's own history, so the merge kept the stale copy instead of main's real one, with no conflict markers to show it. Had Claude diff the merged files directly against main to confirm it and fix it.",
+      "Henry opened new end-of-quarter issues; two landed on me - a demo campaign seed for the class showcase, and a real-device video call check once the site is actually deployed. Had Claude build the party and scene for the demo seed (five premade characters, copied exactly from their source files and hand-checked against them), but deliberately left out the map and the monster conversion instead of faking either: the map needs a real licensed image I don't have yet, and the monsters need to actually run through the importer on a machine with a real Rust install, which this setup still doesn't have. Asked on the issue for the map instead of guessing at one."
+    ],
+    misreads: []
+  },
+  {
+    date: "2026-11-27",
+    artifact: "TomeAndTile",
+    title: "Artifact 5: Henry's review found two real crashes that clean CI couldn't",
+    items: [
+      "Once CI went green on the Cauldron importer pull requests, Henry reviewed the code itself and found two real bugs no amount of normal testing had caught: feeding it the smallest or largest possible number in two different spots (an ability-modifier subtraction, a save-bonus addition) made it overflow and crash instead of being rejected cleanly. Also flagged two inputs the importer accepted that the server would have rejected anyway - negative HP, and a blank or 120+ character name.",
+      "Had Claude fix all of it: numbers are now range-checked before any arithmetic touches them, out-of-range values get clamped and reported instead of silently kept, and about 16 new tests cover exactly these edge cases."
+    ],
+    misreads: [
+      "Assumed passing tests meant the importer was solid, when really it only proved the five real sample files and the edge cases I'd thought to write were covered - Henry hand-crafted bad input and found real crashes in minutes that my own testing never would have."
+    ]
+  },
+  {
+    date: "2026-11-26",
+    artifact: "TomeAndTile",
+    title: "Artifact 5: the Creature Cauldron importer, built end to end across two pull requests",
+    items: [
+      "Had Claude build tt-cauldron-import from scratch (issue #105): a pure function reading an exported monster file into our Creature format (stats, AC, HP, every movement speed, saves, skills, resistances, condition immunities), with real limits checked up front - file size, nesting depth, string length - so a hostile file can't blow up the parser. Unknown skill names and damage types are reported and dropped instead of guessed at.",
+      "Then had it build the second half (issue #106): turning a monster's traits, actions, legendary actions and spellcasting into actual abilities, with built dice strings and targeting shapes, following the project's own mapping document closely instead of guessing at Cauldron's export format.",
+      "No Rust compiler anywhere in this setup, so none of this could be compiled or tested locally before pushing - had Claude write it anyway on the understanding it needed a real CI run before being trusted, and fixed what CI caught afterward (two rounds of formatting violations, since the formatter has plenty of rules beyond plain line length, plus two lint warnings)."
+    ],
+    misreads: []
+  },
+  {
+    date: "2026-11-24",
+    artifact: "TomeAndTile",
+    title: "Artifact 5: a teammate's merge broke the build, fixed the minimum needed",
+    items: [
+      "A teammate's video panel work (merged over the weekend) didn't account for the three new failure states and the new required participant fields my duplicate-identity fix had just added, so the moment both existed together on main, the whole web app's type-check broke. Had Claude add only the minimum needed to compile again - the actual wording and behavior for those three failures is still my teammate's call, not mine to redesign.",
+      "Verified the full check and test suite still passed before commenting on the pull request, instead of assuming a type-check fix alone was enough."
+    ],
+    misreads: [
+      "A heads-up issue I'd filed as 'no action needed yet' went stale the moment a teammate's panel actually started depending on the interface it warned about - should have followed up the moment that pull request merged instead of waiting for CI to catch it."
+    ]
+  },
+  {
     date: "2026-11-23",
     artifact: "TomeAndTile",
     title: "Artifact 5: two real bugs from Henry's first live call test",
