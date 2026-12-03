@@ -106,5 +106,25 @@ window.CARDS = [
     idea: "",
     theme: "amber",
     x: 15, y: 20
+  },
+  {
+    id: 7,
+    name: "Extra Artifact: Build Another Artifact",
+    status: "shipped",
+    title: "Think in Spanish",
+    link: "https://aalemany00.github.io/think-in-spanish/",
+    // TODO (Adrian): write this in your own words — not mine to draft. A few
+    // things the log actually backs up, if you want a starting point: the
+    // dialect picker covering all 21 Spanish-speaking regions with Puerto
+    // Rico/Mexico/Spain built out in real depth; the AI tutor (Groq) that
+    // corrected a real ser/tener mistake and turned it into flashcards
+    // automatically; shadowing with real ElevenLabs voices (until Firebase
+    // required a paid plan just to deploy Cloud Functions, so the tutor and
+    // premium voices ended up local-only by choice, not an accident); and
+    // the multi-year roadmap you asked for after Lesson 1 felt too shallow.
+    reflection: "",
+    idea: "",
+    theme: "caribbean",
+    x: 90, y: 75
   }
 ];

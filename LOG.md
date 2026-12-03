@@ -142,10 +142,42 @@ instead.
   TomeAndTile's section is open on load, and clicking another section's header expands
   it in place.
 
+## 2026-12-03 — Added the Think in Spanish card (second Extra Artifact)
+
+Added card id 7 — "Think in Spanish," a second "Extra Artifact: Build
+Another Artifact" slot alongside OS Quest (card 6). Title, status
+("shipped" — it genuinely runs live), and link
+([aalemany00.github.io/think-in-spanish](https://aalemany00.github.io/think-in-spanish/))
+are filled in. **Reflection deliberately left blank** — same rule as
+every other card's reflection: those are Adrian's own words, not mine to
+draft. Left a code comment in `cards.js` naming a few real, log-backed
+things to consider mentioning if he wants a starting point (the 21-dialect
+picker, the AI tutor's real corrections, shadowing's ElevenLabs voices,
+the local-only-by-choice tutor/voice decision, the multi-year roadmap),
+not a draft to just sign off on.
+
+Also added a new `caribbean` theme to `main.js`'s `THEMES` (teal/coral),
+matching that project's own Puerto Rico dialect palette
+(`src/logic/dialectTheme.ts`) rather than reusing one of the 6 existing
+themes for an unrelated project. Placed the island at (90, 75) — checked
+against every existing pin's coordinates for clearance, no overlap.
+
+**Verified live** via a local static server: the new pin renders with the
+correct distinct color, "6 of 7 artifacts shipped" updates in the footer
+ticker, and clicking the island opens a card showing "Think in Spanish,"
+SHIPPED, the built-in "Reflection coming soon." fallback (confirmed this
+is an existing, already-supported empty-reflection state, not a bug), and
+a working "VISIT PROJECT" link to the real live site.
+
+**Status:** needs Adrian's own reflection before this is submission-ready
+— everything else about the card is real and correct.
+
 ## Open items
 
 - [ ] Rewrite the Artifact 1 reflection in my own words (it is a draft in `cards.js`).
 - [ ] Put the live GitHub Pages link into the Artifact 1 card (and submit it on Canvas).
+- [ ] Write the Think in Spanish (card 7) reflection, in my own words.
+- [ ] Submit the Extra Artifact slot(s) on Canvas Unit 10 (OS Quest and/or Think in Spanish) by Dec 13.
 - [ ] Pick a better world name than "Project World".
 - [ ] Decide which theme goes with which artifact (currently: A2 cyberpunk, A3 ocean, A4 dusk village, A5 dark/moonshot, all tentative).
 - [ ] Layer 2: zoom-in scenes.

@@ -39,7 +39,9 @@
     ocean: { land: "#2aa6a0", land2: "#1f8a8c", shore: "#bff5f0", deep: "#0f4a73" },
     dusk:  { land: "#b8658a", land2: "#9d5075", shore: "#ffd1a6", deep: "#1e2a6a" },
     dark:  { land: "#4b4a52", land2: "#37363e", shore: "#8f2d2d", deep: "#10162f" },
-    amber: { land: "#c79a3f", land2: "#a67e2f", shore: "#fff0c2", deep: "#2a1e55" }
+    amber: { land: "#c79a3f", land2: "#a67e2f", shore: "#fff0c2", deep: "#2a1e55" },
+    // Matches Think in Spanish's own Puerto Rico dialect palette (src/logic/dialectTheme.ts).
+    caribbean: { land: "#1d6e73", land2: "#15585c", shore: "#f2d9a8", deep: "#0d2f4a" }
   };
 
   // ---------- draw the map ----------
