@@ -11,6 +11,39 @@
 
 window.DEVLOG = [
   {
+    date: "2026-12-05",
+    artifact: "TomeAndTile",
+    title: "Artifact 5: reviewed and approved a teammate's pull request, then hit a GitHub Actions outage",
+    items: [
+      "Picking up one of the end-of-quarter tasks from the Nov 29 entry, a teammate opened a pull request for a demo campaign seed and asked me to review it since it builds on my own branch work. Reviewed it properly instead of rubber-stamping it: checked the asset licensing (a Creative Commons map, an SRD-licensed monster set), confirmed the five party tokens and four monsters actually matched their own source files, and read all seven of its own tests before approving it.",
+      "Merged main into the branch to clear a 'not up to date with base' block, which pulled in a large amount of unrelated work from the rest of the team - about 119 commits' worth. Pushed that merge, then went to actually merge the pull request and hit something outside anyone's code: GitHub Actions had stopped running across the whole repository. Confirmed it directly through the API (zero workflow runs firing despite several successful pushes) instead of guessing, and a teammate confirmed the same thing independently.",
+      "A pull request can't pass a required status check that never runs, so the merge is stuck until Actions comes back or someone with admin rights on the repo merges it by hand - decided against trying to force it through with an admin override myself just to make a check go green, since that doesn't actually fix anything, it just hides that it's broken."
+    ],
+    misreads: []
+  },
+  {
+    date: "2026-12-03",
+    artifact: "TomeAndTile",
+    title: "Artifact 5: two more asks before Henry would merge the video module",
+    items: [
+      "Right as the reconnect/reload pull request was about to merge, Henry added two more conditions. First: stop remembering a player's camera choice across a reload - only the mute should survive, since someone who closed the tab with their camera on was getting it switched back on the next time they joined, even days later in a different campaign. Fixed by never persisting the camera flag at all; a fresh join always starts camera-off, same as before anyone ever touched a toggle.",
+      "Second: stop one idle browser tab's autosave from undoing a real change made in a different tab. The module used to write the whole settings object to storage on every state change, so an idle tab could silently overwrite a teammate's actual mute with its own stale copy. Replaced that with a function that re-reads the current stored value immediately before writing, merges in only the one field that changed, and only runs on a real transition (join, mute, leave, a disconnect) instead of every state update.",
+      "Proved the fix with a new test that runs two independent clients against one shared fake storage, instead of trusting the description alone - confirmed a mute in one client survives an unrelated change in the other."
+    ],
+    misreads: []
+  },
+  {
+    date: "2026-12-02",
+    artifact: "TomeAndTile",
+    title: "Artifact 5: cleared Henry's second review round on both open pull requests",
+    items: [
+      "On the Cauldron importer: tracked every issued ability id in a set to catch collisions instead of letting two abilities silently share one id, rejected dice strings with a leading sign that `u32::parse` would otherwise accept quietly, and applied the distance/damage caps that already existed elsewhere in the importer to a save-area size and width that had never been checked at all. Cleaned up abilities left orphaned once resource capping removed what they depended on, and switched several silent-zero fallbacks (negative per-round/per-day limits, a missing multiattack action) to reporting the problem instead of hiding it. 19 new tests.",
+      "On the reconnect/reload module: wrapped a raw storage read in a try/catch, since a browser that blocks storage access was making the whole join flow throw instead of failing cleanly; fixed a 'reconnecting' flag that flashed back to false for one tick in the middle of a backoff delay; and added a guard so refreshing the device list with every device id blank doesn't wipe out a real previous selection. 6 new tests.",
+      "Both pull requests merged once CI confirmed green on the fixes."
+    ],
+    misreads: []
+  },
+  {
     date: "2026-11-29",
     artifact: "TomeAndTile",
     title: "Artifact 5: a silent merge bug, new end-of-quarter issues, and a seed I left half-built on purpose",
