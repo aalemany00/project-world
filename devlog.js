@@ -11,6 +11,39 @@
 
 window.DEVLOG = [
   {
+    date: "2026-12-09",
+    artifact: "Think in Spanish",
+    title: "Think in Spanish: rebuilt the whole backend off Firebase Cloud Functions, since I declined ever paying for Blaze",
+    items: [
+      "Had Claude rearchitect the Groq tutor and ElevenLabs voices off Firebase Cloud Functions and onto a free Cloudflare Worker relay instead, and move file storage from Firebase Storage to per-device IndexedDB, since both Functions and Storage turned out to need the paid Blaze plan just to turn on - and I'd already said no card on file. PDF extraction and OCR now run straight in the browser instead of on a server, since there's no server left holding the file.",
+      "Accepted a real, deliberate tradeoff rather than one I got surprised by: an uploaded book now lives only on the device that loaded it, not synced across devices - everything else (progress, profile, book metadata) still syncs through Firestore like before.",
+      "Had Claude check Groq's own SDK source before even considering 'call it straight from the browser with my own key' - it hard-blocks that for CORS reasons regardless of whose key it is, so some kind of relay was never avoidable. The only real decision was which free, card-free host to relay through."
+    ],
+    misreads: []
+  },
+  {
+    date: "2026-12-09",
+    artifact: "Think in Spanish",
+    title: "Think in Spanish: found real chapter/page citations per roadmap topic, then caught my own AI citing a book's own answer key as a real chapter",
+    items: [
+      "Added per-topic reading recommendations (\"read these chapters before this topic\"), pulling from both my own uploaded books and the site's existing Library catalog, with Groq writing the actual recommendation off real full-book stats plus 7 excerpts spread across the whole book - never the book's full text, which the free tier's token cap rules out anyway.",
+      "Had Claude catch two real bugs before I ever saw this live: the adaptive 'how am I doing' signal was reading the wrong lesson's performance (the one not yet attempted instead of the one I'd just finished), and the plain-code chapter-heading detector had confidently cited a textbook's own Answer Key appendix as if it were a real chapter start. Fixed the heuristic to exclude anything that looks like an appendix rather than ship a citation that was close enough to look right.",
+      "Put the real FSI Puerto Rico audio course (public domain, from 1982, sitting unused in my resources folder) to actual use: a listen-along page per unit, plus 7 new Shadowing phrases transcribed straight from its real dialogue and re-voiced with the same ElevenLabs setup instead of the original 1982 tape."
+    ],
+    misreads: []
+  },
+  {
+    date: "2026-12-09",
+    artifact: "Think in Spanish",
+    title: "Think in Spanish: three passes adding a dialect-mismatch safeguard across the whole site",
+    items: [
+      "Had Claude weave real FSI dialogue into 6 of the main lessons as worked examples, then add a Keep/Remove choice whenever a lesson's example is written in Puerto Rican Spanish but the learner is studying a different dialect - the course is only built out in real depth for 3 dialects, and the FSI content is Puerto Rico-specific, so this was a real mismatch risk, not a hypothetical one.",
+      "Pointed out the home grammar section (Reference) still recommended books that don't fit my own dialect with no way to act on it, so extended the same Keep/Remove pattern there, and to the Library page (flagging loaded sources that don't match your dialect, with a real 'Remove from this device' button).",
+      "Caught a real copy bug along the way ('you're studying Mexican.' - missing the word 'Spanish'), and found the roadmap's own Library-based reading recommendations had no dialect filter at all, meaning a Puerto Rico-specific grammar guide could get cited to a learner studying any dialect. Fixed all three before calling the audit done."
+    ],
+    misreads: []
+  },
+  {
     date: "2026-12-05",
     artifact: "TomeAndTile",
     title: "Artifact 5: reviewed and approved a teammate's pull request, then hit a GitHub Actions outage",
@@ -33,6 +66,28 @@ window.DEVLOG = [
     misreads: []
   },
   {
+    date: "2026-12-03",
+    artifact: "Think in Spanish",
+    title: "Think in Spanish: Lesson 1 felt shallow, so I asked for a real multi-year roadmap instead",
+    items: [
+      "Tried the first real lesson live and it was just 'write 3-4 sentences' with no real depth - said so, and asked for the site to actually use my own books/workbooks instead of sitting next to them unused. Had Claude flag a real copyright line first: owning a book doesn't license copying its text in, so the plan became linking to a page in my own uploaded file, never extracting its prose.",
+      "Had Claude draft a 7-level, 45-topic roadmap (false-beginner through 'living in the language,' with a Puerto Rico-specific track running in parallel) before writing any code, and asked for it to stay easy to follow - only my current level ever shows full topic detail, finished levels collapse to one line.",
+      "Built it out level by level with parallel sub-agents, grouping them by real dependency instead of an even split whenever topics build on each other (the subjunctive arc especially), with every lesson's Spanish reviewed by hand before merging - caught a mnemonic for the irregular subjunctive verbs that didn't actually spell out right and cut it rather than ship it as fact. All 45 topics had real lesson content by the end of the day."
+    ],
+    misreads: []
+  },
+  {
+    date: "2026-12-03",
+    artifact: "Think in Spanish",
+    title: "Think in Spanish: decided no Blaze, ever - so Tutor Chat stays local-only",
+    items: [
+      "Went live in two phases specifically to avoid Firebase's paid Blaze plan (Auth/Firestore/static site free now, Cloud Functions and Storage held back) - then found live that Storage itself now needs Blaze just to turn on, which the original two-phase plan hadn't accounted for.",
+      "Said plainly: I don't want a card on file. Decided Phase 1, as deployed, is this artifact's real final shape - reading, writing, 14 lessons, Shadowing, Translate, Culture, Immersion, Flashcards, Journal, and Reference, all genuinely live with zero paid dependency anywhere, and Tutor Chat stays a real, working, local-only feature rather than something to fake for the portfolio card.",
+      "Had Claude deploy the real Firestore security rules from this session once a stuck interactive prompt in my own terminal got resolved through a device-code OAuth flow instead - Phase 1 is genuinely live now, not just code-ready."
+    ],
+    misreads: []
+  },
+  {
     date: "2026-12-02",
     artifact: "TomeAndTile",
     title: "Artifact 5: cleared Henry's second review round on both open pull requests",
@@ -40,6 +95,62 @@ window.DEVLOG = [
       "On the Cauldron importer: tracked every issued ability id in a set to catch collisions instead of letting two abilities silently share one id, rejected dice strings with a leading sign that `u32::parse` would otherwise accept quietly, and applied the distance/damage caps that already existed elsewhere in the importer to a save-area size and width that had never been checked at all. Cleaned up abilities left orphaned once resource capping removed what they depended on, and switched several silent-zero fallbacks (negative per-round/per-day limits, a missing multiattack action) to reporting the problem instead of hiding it. 19 new tests.",
       "On the reconnect/reload module: wrapped a raw storage read in a try/catch, since a browser that blocks storage access was making the whole join flow throw instead of failing cleanly; fixed a 'reconnecting' flag that flashed back to false for one tick in the middle of a backoff delay; and added a guard so refreshing the device list with every device id blank doesn't wipe out a real previous selection. 6 new tests.",
       "Both pull requests merged once CI confirmed green on the fixes."
+    ],
+    misreads: []
+  },
+  {
+    date: "2026-12-02",
+    artifact: "Think in Spanish",
+    title: "Think in Spanish: told Claude the site felt overwhelming, fixed one problem at a time",
+    items: [
+      "After trying the live site myself, said plainly it was confusing to navigate, hard to follow a lesson, impossible for a non-Spanish-speaker to even get around, and that I wanted the textbooks actually reachable instead of sitting as local files. Asked for one problem tackled at a time, in depth, instead of one sprawling pass.",
+      "Problem 1: the guided stage was quietly showing every pillar (Shadowing, Translate, Culture, Immersion) instead of just the next lesson, since each got added to the nav with no stage check as the site grew - fixed so a day-one learner sees only Home and Lessons.",
+      "Problem 2: audited every screen's chrome and fixed the controls a brand-new, non-Spanish-reading user hits immediately - the home screen's own call-to-action button was Spanish-only, so was Tutor Chat's send button - while leaving decorative Spanish headings alone, since those are real exposure, not a navigation barrier.",
+      "Problem 3: Immersion and Culture read as one undifferentiated wall of text - added jump-navigation and real section headings instead of deleting any of the actual depth, since the density itself is the point of those two pages."
+    ],
+    misreads: []
+  },
+  {
+    date: "2026-12-02",
+    artifact: "Think in Spanish",
+    title: "Think in Spanish: a private textbook library, reachable without the repo ever going public",
+    items: [
+      "Answered my own question about hiding the site behind a different link: an unlisted URL doesn't actually fix anything, since the repo has to stay public for free GitHub Pages hosting regardless - the real fix is architectural, never committing the files at all.",
+      "Had Claude build a Library pillar on Firebase Storage with rules scoped to my own account only (the same pattern Firestore already uses), cataloging 31 items - free OER textbooks, the public-domain FSI audio course, grammar/verb references, readers, and the Puerto Rico diaspora essays - each honestly labeled by its real copyright status.",
+      "Tested the whole upload flow on my own machine instead of the sandbox and found two real bugs together: the upload script never actually signed in (so the security rule would've rejected every write), and a leftover placeholder bucket name meant every file genuinely uploaded but the app still 404'd trying to open it. Fixed both and confirmed a real uploaded file actually opens.",
+      "Also built a whole new Reference pillar (a grammar quick-reference plus a curated reading list from my own books) and a combined Immersion + Translate addition covering daily-life habits and a bidirectional-translation exercise, after I asked to 'vamp up' the learning beyond pure lessons - had Claude back every habit/method with a real evidence-strength label instead of presenting it all as equally proven."
+    ],
+    misreads: []
+  },
+  {
+    date: "2026-12-01",
+    artifact: "Think in Spanish",
+    title: "Think in Spanish: real visual design, a Journal feature, and fixing voices that 'sound robotic'",
+    items: [
+      "Had ChatGPT mock up the actual visual design (a persistent sidebar, warm paper background, dialect-adaptive colors) from a prompt I wrote, then had Claude build it into the real app - gave every one of the 21 dialects its own accent color, not just the 3 deep ones, keeping a promise made back when the dialect-tier system was first designed.",
+      "Built the Culture pillar (real researched history and phrases per deep-tier dialect, gated by one short reflection) and, separately, listened to all the shadowing voices and said they sounded robotic - traced it to the ElevenLabs call never setting real voice-expressiveness options, compared 4 model/settings combos side by side, and picked the one that actually sounded better.",
+      "Found a second, bigger ChatGPT mockup on a branch I'd started myself, asked Claude to check what was in it and decide whether to merge it - said build all of it. Got a genuinely new Journal feature (an unscored personal record, kept separate from progress/SRS), a real lessons catalog showing locked/done/current state, and editorial-style reading layouts, and it surfaced a real pre-existing bug in Tutor Chat (a too-tight token limit silently cutting off every reply) while verifying the new layout."
+    ],
+    misreads: []
+  },
+  {
+    date: "2026-11-30",
+    artifact: "Think in Spanish",
+    title: "Think in Spanish: ElevenLabs' free tier kept moving the goalposts on real voices",
+    items: [
+      "The first voice setup (picked straight from ElevenLabs' Voice Library) turned out to need a paid plan just to call via the API - a real platform rule, confirmed live with a real 402 error, not a bug in my own code. Switched to Voice Design instead, which immediately hit its own free-tier cap of 3 voices, ever.",
+      "Decided to mix 1 designed voice with 2 free premade voices per dialect instead of paying, so each of the 3 deep-tier dialects (Spain, Mexico, Puerto Rico) ended up with 3 distinct voices. Had Claude round-robin which voice plays by each phrase's position in its own list, after checking the first hash-based approach with a script and finding it lumped 6 of 9 phrases onto the same voice.",
+      "Spent a real chunk of this stretch just researching Spanish-learning books, workbooks, dictionaries, audio courses, and readers for my actual level and dialect, verifying every title against a real retailer page instead of trusting a search snippet - found a genuine, recurring gap along the way: almost nothing commercially published exists specifically for Puerto Rican Spanish (no real audio course, no graded reader, no English-learner orthography guide), which later became part of the reason to build the Culture and Reference pillars myself."
+    ],
+    misreads: []
+  },
+  {
+    date: "2026-11-29",
+    artifact: "Think in Spanish",
+    title: "Think in Spanish: one real voice per dialect, not one voice for the whole app",
+    items: [
+      "After I said every dialect should have its own person, had Claude rebuild the single hardcoded ElevenLabs voice into a dialect-keyed map, with a dialect missing a voice just falling back to browser speech instead of erroring out.",
+      "Had it use the Claude-in-Chrome extension against my own real ElevenLabs account to find and wire up one voice each for Spain, Mexico, and Puerto Rico - then hit a real wall it couldn't have caught any other way: ElevenLabs returned a flat 'paid plan required,' rejecting all three Voice Library picks from the free API tier."
     ],
     misreads: []
   },
@@ -64,6 +175,18 @@ window.DEVLOG = [
     misreads: [
       "Assumed passing tests meant the importer was solid, when really it only proved the five real sample files and the edge cases I'd thought to write were covered - Henry hand-crafted bad input and found real crashes in minutes that my own testing never would have."
     ]
+  },
+  {
+    date: "2026-11-27",
+    artifact: "Think in Spanish",
+    title: "Think in Spanish: scaffolded the whole app, backend, and dialect coverage in one day",
+    items: [
+      "Started with real research before any code (comprehension-vs-production studies, spaced repetition, the shadowing method) and a Firebase Auth + Firestore stack matching my other artifacts. Expanded dialect coverage from the original 3 to all 21 Spanish-speaking countries/regions, with 3 built out in real depth (Puerto Rico, Mexico, Spain) and the rest sharing a core curriculum plus their own real accent color and pronunciation notes.",
+      "Built the sign-up/onboarding flow and verified it live against real Firebase emulators on my own machine, after the sandbox here turned out to have its own Java/Firestore limitation - caught and fixed a real bug where an unset 'other' field crashed every save.",
+      "Built and verified Flashcards (SM-2 spaced repetition) and the Groq-powered Tutor Chat live with a real API key - it suggested mofongo unprompted and caught a genuine ser/tener mistake, which now auto-creates a flashcard instead of just correcting it in the chat.",
+      "Built the first 14 lessons and the adaptive home screen (guided mode shows just the next lesson, open mode shows everything as equal choices), plus Shadowing (listen/reveal/record/compare) - walked the full 14-lesson sequence end to end to confirm completion correctly advances the learner from guided to open."
+    ],
+    misreads: []
   },
   {
     date: "2026-11-26",

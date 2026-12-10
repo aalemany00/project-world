@@ -118,13 +118,27 @@ window.CARDS = [
     // dialect picker covering all 21 Spanish-speaking regions with Puerto
     // Rico/Mexico/Spain built out in real depth; the AI tutor (Groq) that
     // corrected a real ser/tener mistake and turned it into flashcards
-    // automatically; shadowing with real ElevenLabs voices (until Firebase
-    // required a paid plan just to deploy Cloud Functions, so the tutor and
-    // premium voices ended up local-only by choice, not an accident); and
-    // the multi-year roadmap you asked for after Lesson 1 felt too shallow.
+    // automatically; real ElevenLabs voices for shadowing (hit ElevenLabs'
+    // own paid-plan wall on the Voice Library, worked around it with
+    // free-tier Voice Design + premade voices instead of paying); a real
+    // multi-year roadmap (7 levels, 45 topics) you asked for after Lesson 1
+    // felt too shallow, built level by level with parallel agents and every
+    // lesson's Spanish hand-reviewed before merging; Culture, Immersion,
+    // Translate, and Journal pillars, plus a Reference quick-grammar/reading
+    // list and a private Library of 31 research-backed textbooks/readers/
+    // the public-domain FSI Puerto Rico audio course, reachable without the
+    // repo ever going public; a dialect-mismatch safeguard that flags
+    // Puerto Rico-specific content (lesson examples, library sources,
+    // reading-list books) to anyone studying a different dialect, with a
+    // real Keep/Remove choice; and a same-day rearchitecture off Firebase
+    // Cloud Functions/Storage onto a free Cloudflare Worker + per-device
+    // storage once you said no to ever putting a card on file — meaning the
+    // tutor, premium voices, and book uploads all ended up genuinely live
+    // on the deployed site, not local-only, with zero paid services
+    // anywhere.
     reflection: "",
     idea: "",
     theme: "caribbean",
-    x: 90, y: 75
+    x: 88, y: 85
   }
 ];
